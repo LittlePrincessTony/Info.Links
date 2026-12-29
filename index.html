@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TONY &amp; CO. HOLDING S.A.S. | Little.Princess_Tony</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-pastel: #FFF9FA;
+      --surface-white: #FFFFFF;
+      --accent-blush: #FFF2F5;
+      --accent-blush-hover: #FCE4EB;
+      --text-burgundy: #3A2328;
+      --text-muted: #6E5057;
+      --border-soft: rgba(58, 35, 40, 0.12);
+      --shadow-soft: 0 8px 24px rgba(58, 35, 40, 0.06);
+      --radius-pill: 999px;
+      --radius-card: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-pastel);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(229, 184, 198, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(229, 184, 198, 0.3) 0%, transparent 45%);
+      color: var(--text-burgundy);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 36px 24px 32px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .crown-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .crown-badge img {
+      width: 56px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .avatar-ring {
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 4px;
+      background-color: var(--text-burgundy);
+      box-shadow: 0 6px 18px rgba(58, 35, 40, 0.14);
+    }
+
+    .avatar-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: var(--bg-pastel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--text-burgundy);
+      overflow: hidden;
+    }
+
+    .avatar-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .bio {
+      font-size: 0.92rem;
+      color: var(--text-burgundy);
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .bio em {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-style: italic;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 26px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-burgundy);
+    }
+
+    .section-title::before,
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-soft);
+    }
+
+    /* Buttons */
+    .link-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      text-decoration: none;
+      background-color: var(--accent-blush);
+      color: var(--text-burgundy);
+      padding: 13px 18px;
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(58, 35, 40, 0.08);
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .link-card:hover {
+      background-color: var(--accent-blush-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(58, 35, 40, 0.1);
+    }
+
+    .link-card.white {
+      background-color: var(--surface-white);
+      border-color: var(--accent-blush);
+    }
+
+    .link-card.white:hover {
+      background-color: #FDF2F5;
+    }
+
+    .link-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .link-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Dual sub-links inside a business block */
+    .group-card {
+      background-color: var(--surface-white);
+      border: 1px solid var(--accent-blush);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .group-card .link-title {
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .sub-link-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      text-decoration: none;
+      background-color: var(--accent-blush);
+      color: var(--text-burgundy);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: var(--radius-pill);
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .sub-btn:hover {
+      background-color: var(--accent-blush-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Compact pill grid */
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pill-link {
+      text-decoration: none;
+      background-color: var(--surface-white);
+      color: var(--text-burgundy);
+      border: 1px solid var(--accent-blush);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .pill-link:hover {
+      background-color: var(--accent-blush);
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-soft);
+      padding-top: 18px;
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        padding: 28px 16px 24px;
+        border-radius: 22px;
+      }
+      .sub-link-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- 1. Encabezado -->
+    <header class="header">
+      <div class="crown-badge">
+        <img src="Crown TONY HOLDING.png" alt="Corona TONY &amp; CO. HOLDING S.A.S." />
+      </div>
+      <div class="avatar-ring">
+        <div class="avatar-placeholder">
+          <img src="Profile.jpg" alt="Antonella Correa Beltrán" />
+        </div>
+      </div>
+      <h1 class="name">Antonella Correa Beltrán</h1>
+      <p class="subtitle">Little Princess Tony | TONY &amp; CO. HOLDING S.A.S. · 🇨🇴</p>
+      <p class="bio">
+        <em>Todo imperio empieza con un sueño</em>
+        Belleza, e-commerce, código, gastronomía y contenido — todo en un mismo lugar.
+      </p>
+    </header>
+
+    <!-- 2. Mis Negocios & Servicios -->
+    <section class="section">
+      <h2 class="section-title">Mis Negocios &amp; Servicios 💌</h2>
+      <div class="link-stack">
+        <div class="group-card">
+          <span class="link-title">🧡 Consultoría de Belleza | Natura &amp; Avon 🩷</span>
+          <span class="link-desc" style="display: block; margin-bottom: 10px;">Avon (envíos en Bogotá) · Natura (envíos a toda Colombia por web)</span>
+          <div class="sub-link-row" style="grid-template-columns: 1fr;">
+            <a class="sub-btn" href="https://wa.me/@Antonella_Correa_Beltran" target="_blank" rel="noopener">
+              💬 Compras directas Natura &amp; Avon (WhatsApp)
+            </a>
+            <a class="sub-btn" href="https://www.natura.com.co/consultoria/LITTLEPRINCESS_TONY" target="_blank" rel="noopener">
+              🛍️ Mi Tienda Virtual Natura
+            </a>
+            <a class="sub-btn" href="https://short.natura.com/iCJbFiK" target="_blank" rel="noopener">
+              📖 Tarjeta Digital &amp; Revistas
+            </a>
+          </div>
+        </div>
+
+        <a class="link-card" href="https://amourvelours.com" target="_blank" rel="noopener">
+          <span class="link-title">🔞 Amour Velours | Sex Shop ✨</span>
+          <span class="link-desc">Tienda oficial en Colombia · amourvelours.com</span>
+        </a>
+
+        <div class="group-card">
+          <span class="link-title">💻 L'Atelier Code Byte | Desarrollo Web &amp; Apps 💎</span>
+          <div class="sub-link-row">
+            <a class="sub-btn" href="https://github.com/LittlePrincessTony" target="_blank" rel="noopener">
+              GitHub · Portafolio
+            </a>
+            <a class="sub-btn" href="https://www.linkedin.com/in/antonella-correa-beltr%C3%A1n-0ab3b1326/" target="_blank" rel="noopener">
+              LinkedIn · Estudios
+            </a>
+          </div>
+        </div>
+
+        <a class="link-card" href="https://wa.me/@Antonella_Correa_Beltran" target="_blank" rel="noopener">
+          <span class="link-title">🍽️ Chef Privado | Eventos Íntimos 🥂✨</span>
+          <span class="link-desc">Experiencias gastronómicas exclusivas (máx. 20 personas)</span>
+        </a>
+
+        <a class="link-card" href="https://wa.me/@Antonella_Correa_Beltran" target="_blank" rel="noopener">
+          <span class="link-title">🖨️ La Petite Presse | Diseño &amp; Papelería</span>
+          <span class="link-desc">Tarjetas, flyers y recordatorios</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. Media, Podcast & Contenido -->
+    <section class="section">
+      <h2 class="section-title">Media, Podcast &amp; Contenido 🎙️</h2>
+      <div class="link-stack">
+        <div class="group-card">
+          <span class="link-title">Podcast: Ni tan serias 🎙️🎀</span>
+          <span class="link-desc" style="display: block; margin-bottom: 10px;">Síguenos en todas las redes del podcast</span>
+          <div class="sub-link-row" style="grid-template-columns: 1fr;">
+            <a class="sub-btn" href="https://open.spotify.com/show/76GoiELMJoRYTV1xEjSxt3?si=686ee7c949b74d43" target="_blank" rel="noopener">
+              🎧 Escúchanos en Spotify
+            </a>
+          </div>
+          <div class="pill-grid" style="margin-top: 10px;">
+            <a class="pill-link" href="https://www.youtube.com/@ni.tan.serias" target="_blank" rel="noopener">YouTube</a>
+            <a class="pill-link" href="https://www.tiktok.com/@ni.tan.serias.ap" target="_blank" rel="noopener">TikTok</a>
+            <a class="pill-link" href="https://www.instagram.com/ni.tan.serias_ap/" target="_blank" rel="noopener">Instagram</a>
+            <a class="pill-link" href="https://www.threads.com/@ni.tan.serias_ap" target="_blank" rel="noopener">Threads</a>
+            <a class="pill-link" href="https://x.com/NiTanSeriasAP" target="_blank" rel="noopener">X (Twitter)</a>
+            <a class="pill-link" href="https://co.pinterest.com/nitanserias/" target="_blank" rel="noopener">Pinterest</a>
+            <a class="pill-link" href="https://www.facebook.com/profile.php?id=61597305189693" target="_blank" rel="noopener">Facebook</a>
+          </div>
+        </div>
+
+        <div class="group-card">
+          <span class="link-title">Mis Redes Sociales ✨👑</span>
+          <span class="link-desc" style="display: block; margin-bottom: 10px;">Little Princess Tony</span>
+          <div class="pill-grid">
+            <a class="pill-link" href="https://www.tiktok.com/@Little.Princess_Tony" target="_blank" rel="noopener">TikTok</a>
+            <a class="pill-link" href="https://www.instagram.com/little.princess_tony" target="_blank" rel="noopener">Instagram</a>
+            <a class="pill-link" href="https://www.threads.com/@Little.Princess_Tony" target="_blank" rel="noopener">Threads</a>
+            <a class="pill-link" href="https://x.com/LttlPrncssTny" target="_blank" rel="noopener">X (Twitter)</a>
+            <a class="pill-link" href="https://co.pinterest.com/LittlePrincess_Tony/" target="_blank" rel="noopener">Pinterest</a>
+            <a class="pill-link" href="https://www.facebook.com/LittlePrincessTony" target="_blank" rel="noopener">Facebook</a>
+            <a class="pill-link" href="https://www.youtube.com/@Little.princess_Tony" target="_blank" rel="noopener">YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Comunidad, Gaming & Vida Diaria -->
+    <section class="section">
+      <div class="group-card">
+        <span class="link-title">🎮 Comunidad, Gaming &amp; Vida Diaria</span>
+        <div class="pill-grid">
+          <a class="pill-link" href="https://www.twitch.tv/little_princess_tony" target="_blank" rel="noopener">Twitch</a>
+          <a class="pill-link" href="https://steamcommunity.com/id/Little_Princess_Tony/" target="_blank" rel="noopener">Steam</a>
+          <a class="pill-link" href="https://bere.al/little.princess_tony" target="_blank" rel="noopener">BeReal.</a>
+          <a class="pill-link" href="https://www.snapchat.com/@lttlprncss_tny" target="_blank" rel="noopener">Snapchat</a>
+          <a class="pill-link" href="https://www.reddit.com/user/Little_Princess_Tony/" target="_blank" rel="noopener">Reddit</a>
+          <a class="pill-link" href="https://www.tumblr.com/blog/littleprincesstony" target="_blank" rel="noopener">Tumblr</a>
+          <a class="pill-link" href="https://t.me/LittlePrincess_Tony" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Lectura & Escritura -->
+    <section class="section">
+      <div class="group-card">
+        <span class="link-title">📚 Lectura &amp; Escritura</span>
+        <div class="pill-grid">
+          <a class="pill-link" href="https://www.wattpad.com/user/Little_Princess_Tony" target="_blank" rel="noopener">Wattpad</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contacto Directo -->
+    <section class="section">
+      <h2 class="section-title">Contacto Directo 📩</h2>
+      <div class="link-stack">
+        <a class="link-card white" href="https://wa.me/@Antonella_Correa_Beltran" target="_blank" rel="noopener">
+          <span class="link-title">WhatsApp Business</span>
+          <span class="link-desc">@Antonella_Correa_Beltran</span>
+        </a>
+        <a class="link-card white" href="mailto:little.princess.tony@gmail.com">
+          <span class="link-title">Correo Electrónico</span>
+          <span class="link-desc">little.princess.tony@gmail.com</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © 2026 TONY &amp; CO. HOLDING S.A.S. · Hecho con 🩷 por Little.Princess_Tony
+    </footer>
+  </main>
+</body>
+</html>
