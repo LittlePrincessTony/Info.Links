@@ -2,7 +2,7 @@
 
 *Every empire starts with a dream.*
 
-Official link-in-bio hub of **TONY & CO. HOLDING S.A.S.** and **Antonella Correa Beltrán (`Little.Princess_Tony`)** 🎀
+Official link-in-bio hub of **TONY & CO. HOLDING S.A.S.** and **Antonella Correa Beltrán (`Little Princess Tony`)** 🎀
 
 ## 🌐 Live Site
 👉 **[Visit the Link Hub](https://littleprincesstony.github.io/Info.Links/)**
