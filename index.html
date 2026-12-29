@@ -165,6 +165,68 @@
       background: var(--border-soft);
     }
 
+    /* Animaciones para todos los botones */
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0);
+        box-shadow: 0 3px 10px rgba(58, 35, 40, 0.05);
+      }
+      50% {
+        transform: translateY(-2px);
+        box-shadow: 0 7px 18px rgba(229, 184, 198, 0.42);
+      }
+    }
+
+    @keyframes shimmerSweep {
+      0% {
+        left: -120%;
+      }
+      22%, 100% {
+        left: 140%;
+      }
+    }
+
+    .link-card,
+    .sub-btn,
+    .pill-link {
+      position: relative;
+      overflow: hidden;
+      animation: gentleFloat 3.4s ease-in-out infinite;
+      will-change: transform, box-shadow;
+    }
+
+    /* Destello sutil constante */
+    .link-card::after,
+    .sub-btn::after,
+    .pill-link::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      animation: shimmerSweep 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Desfase sutil para que no se muevan todos exactamente al mismo tiempo */
+    .link-stack > :nth-child(even) {
+      animation-delay: 0.6s;
+    }
+    .pill-grid > :nth-child(2n) {
+      animation-delay: 0.4s;
+    }
+    .pill-grid > :nth-child(3n) {
+      animation-delay: 0.9s;
+    }
+
     /* Buttons */
     .link-stack {
       display: flex;
@@ -183,13 +245,21 @@
       padding: 13px 18px;
       border-radius: var(--radius-card);
       border: 1px solid rgba(58, 35, 40, 0.08);
-      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .link-card:hover {
+      animation-play-state: paused;
       background-color: var(--accent-blush-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(58, 35, 40, 0.1);
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 8px 20px rgba(58, 35, 40, 0.12);
+    }
+
+    .link-card:active {
+      animation-play-state: paused;
+      transform: scale(0.95);
+      box-shadow: 0 2px 6px rgba(58, 35, 40, 0.14);
+      background-color: var(--accent-blush-hover);
     }
 
     .link-card.white {
@@ -240,12 +310,21 @@
       font-weight: 600;
       padding: 9px 10px;
       border-radius: var(--radius-pill);
-      transition: background-color 0.18s ease, transform 0.18s ease;
+      transition: background-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
     }
 
     .sub-btn:hover {
+      animation-play-state: paused;
       background-color: var(--accent-blush-hover);
-      transform: translateY(-1px);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 14px rgba(58, 35, 40, 0.1);
+    }
+
+    .sub-btn:active {
+      animation-play-state: paused;
+      transform: scale(0.94);
+      box-shadow: 0 2px 5px rgba(58, 35, 40, 0.14);
+      background-color: var(--accent-blush-hover);
     }
 
     /* Compact pill grid */
@@ -265,12 +344,21 @@
       font-weight: 500;
       padding: 8px 14px;
       border-radius: var(--radius-pill);
-      transition: background-color 0.18s ease, transform 0.18s ease;
+      transition: background-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
     }
 
     .pill-link:hover {
+      animation-play-state: paused;
       background-color: var(--accent-blush);
-      transform: translateY(-1px);
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 5px 12px rgba(58, 35, 40, 0.1);
+    }
+
+    .pill-link:active {
+      animation-play-state: paused;
+      transform: scale(0.92);
+      box-shadow: 0 1px 4px rgba(58, 35, 40, 0.14);
+      background-color: var(--accent-blush-hover);
     }
 
     /* Footer */
@@ -290,6 +378,17 @@
       }
       .sub-link-row {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .link-card,
+      .sub-btn,
+      .pill-link,
+      .link-card::after,
+      .sub-btn::after,
+      .pill-link::after {
+        animation: none;
       }
     }
   </style>
