@@ -23,4 +23,4 @@ Official link-in-bio hub of **TONY & CO. HOLDING S.A.S.** and **Antonella Correa
 
 ---
 
-© 2026 **TONY & CO. HOLDING S.A.S.** · Made with 🩷 by **Little.Princess_Tony**
+© 2026 **TONY & CO. HOLDING S.A.S.** · Made with 🩷 by **LittlePrincessTony**
